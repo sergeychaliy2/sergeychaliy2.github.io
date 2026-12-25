@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16bff8">
+  <title>Fruit Merge — Фруктовый остров</title>
+  <link rel="icon" href="assets/melon.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="world.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 32 32"><path d="M5 6q0-5 5-3l18 10q4 3 0 6L10 29q-5 2-5-3Z"/></symbol>
+    <symbol id="volume" viewBox="0 0 32 32"><path d="M2 12q0-2 2-2h4l6-5q3-2 3 1v20q0 3-3 1l-6-5H4q-2 0-2-2Z"/><path class="line" d="M22 11q4 5 0 10M26 6q9 10 0 20"/></symbol>
+    <symbol id="mute" viewBox="0 0 32 32"><path d="M2 12q0-2 2-2h4l6-5q3-2 3 1v20q0 3-3 1l-6-5H4q-2 0-2-2Z"/><path class="line" d="m22 12 7 8m0-8-7 8"/></symbol>
+    <symbol id="gear" viewBox="0 0 32 32">
+      <g fill="currentColor"><rect x="12.6" y="1" width="6.8" height="30" rx="1.8"/><rect x="12.6" y="1" width="6.8" height="30" rx="1.8" transform="rotate(45 16 16)"/><rect x="12.6" y="1" width="6.8" height="30" rx="1.8" transform="rotate(90 16 16)"/><rect x="12.6" y="1" width="6.8" height="30" rx="1.8" transform="rotate(135 16 16)"/></g>
+      <circle cx="16" cy="16" r="11.7"/><circle cx="16" cy="16" r="5.6" fill="#009dca"/>
+    </symbol>
+    <symbol id="question" viewBox="0 0 32 32"><path d="M9 10c0-9 16-9 15 0-.5 6-8 5-8 10" class="line" style="stroke-width:6"/><circle cx="16" cy="27.3" r="3.3"/></symbol>
+    <symbol id="pause" viewBox="0 0 32 32"><rect x="5" y="3" width="8" height="26" rx="3"/><rect x="19" y="3" width="8" height="26" rx="3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 32 32"><path d="M5 16h21M16 5 5 16l11 11" class="line" style="stroke-width:7"/></symbol>
+    <symbol id="close" viewBox="0 0 32 32"><path d="M7 7l18 18m0-18L7 25" class="line" style="stroke-width:6"/></symbol>
+    <symbol id="again" viewBox="0 0 32 32"><path d="M7 10a11 11 0 1 1-2 9" class="line" style="stroke-width:5"/><path d="M2 3v11h12Z"/></symbol>
+    <symbol id="home" viewBox="0 0 32 32"><path d="M4 13v13q0 3 3 3h6V18h6v11h6q3 0 3-3V13L16 3Z"/><path class="line" d="M2 14 16 3l14 11"/></symbol>
+  </svg>
+
+  <div class="scenery" aria-hidden="true">
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset="assets/island.webp"><img id="island" alt="" src="assets/beach.webp"></picture>
+    <div class="clouds"><img src="assets/cloud.webp" alt=""><img src="assets/cloud.webp" alt=""><img src="assets/cloud.webp" alt=""></div>
+    <canvas id="water"></canvas>
+    <div id="bubbles"></div>
+  </div>
+
+  <main>
+    <section id="cover" aria-label="Главное меню">
+      <div class="toolbox cover-tools">
+        <button class="orb sound" aria-label="Звук" aria-pressed="true"><svg><use href="#volume"/></svg></button>
+        <button class="orb" data-open="settings" aria-label="Настройки"><svg><use href="#gear"/></svg></button>
+      </div>
+      <h1 class="logo"><img src="assets/logo.webp" alt="Fruit Merge" width="1140" height="760"><i class="gleam"></i></h1>
+      <div class="cast" aria-hidden="true">
+        <img class="friends" src="assets/splash.webp" alt="" width="1170" height="1170">
+        <img class="satellite slice" src="assets/slice.webp" alt="">
+        <img class="satellite berry" src="assets/strawberry.webp" alt="">
+        <img class="satellite leaf" src="assets/leaf.webp" alt="">
+        <i class="gleam"></i><i class="gleam"></i>
+        <span class="jet"></span><span class="jet"></span><span class="jet"></span>
+      </div>
+      <div class="launch">
+        <button id="start" class="pill primary"><svg><use href="#play"/></svg><span>Играть</span></button>
+      </div>
+      <div class="toolbox cover-links">
+        <button class="orb" data-open="records" aria-label="Мои рекорды"><img src="assets/cup.webp" alt=""></button>
+        <button class="orb" data-open="help" aria-label="Как играть"><svg><use href="#question"/></svg></button>
+      </div>
+    </section>
+
+    <section id="round" aria-label="Игра" hidden>
+      <div class="score-area">
+        <img class="little-logo" src="assets/logo.webp" alt="Fruit Merge" width="1140" height="760">
+        <div class="panel totals">
+          <div class="now"><span>Счёт</span><strong id="score">0</strong></div>
+          <div class="gauge" role="progressbar" aria-label="До следующей звезды" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0">
+            <div class="track"><div id="fill"></div></div>
+            <img id="badge" src="assets/star.webp" alt="">
+            <span id="stars">0</span>
+          </div>
+          <div class="best"><span><img src="assets/cup.webp" alt="">Рекорд</span><strong id="best">0</strong></div>
+        </div>
+      </div>
+      <div class="board">
+        <div class="rim" aria-hidden="true"></div>
+        <canvas id="field" width="440" height="500" tabindex="0" aria-label="Игровое поле. Выберите место и отпустите палец. Стрелки перемещают фрукт, пробел бросает, Escape открывает паузу."></canvas>
+        <i class="gleam"></i><i class="gleam"></i>
+      </div>
+      <div class="toolbox game-tools">
+        <button class="orb sound" aria-label="Звук" aria-pressed="true"><svg><use href="#volume"/></svg></button>
+        <button id="pauseButton" class="orb" data-open="break" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
+      </div>
+      <div class="panel lineup">
+        <div class="next"><span>Дальше</span><img id="next" src="assets/berry.webp" alt="Черника" width="82" height="82"></div>
+        <div class="chain"><span>Цепочка</span><div class="order"></div></div>
+      </div>
+      <div class="controls">
+        <button id="left" class="orb" aria-label="Левее"><svg><use href="#arrow"/></svg></button>
+        <button id="drop" class="pill primary"><svg class="down"><use href="#arrow"/></svg><span>Бросить</span></button>
+        <button id="right" class="orb" aria-label="Правее"><svg class="right"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="popup" aria-labelledby="modalHeading">
+    <div class="paper panel">
+      <header>
+        <h2 tabindex="-1" id="modalHeading"></h2>
+        <button class="orb tiny" id="back" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+      </header>
+      <section data-page="settings" hidden>
+        <button role="switch" class="toggle" data-pref="sound">Звук<i></i></button>
+        <button role="switch" class="toggle" data-pref="music">Музыка<i></i></button>
+        <button role="switch" class="toggle" data-pref="motion">Анимации<i></i></button>
+        <button role="switch" class="toggle" data-pref="guide">Прицел<i></i></button>
+        <p id="reducedNote" hidden>Анимации ограничены системой.</p>
+        <button class="pill primary" data-back>Готово</button>
+      </section>
+      <section data-page="records" hidden>
+        <img class="medal" src="assets/cup.webp" alt="">
+        <dl><dt>Лучший счёт</dt><dd id="high">0</dd><dt>Лучшая серия</dt><dd id="combo">0</dd><dt>Всего слияний</dt><dd id="total">0</dd><dt>Арбузов собрано</dt><dd id="melons">0</dd></dl>
+        <button class="pill primary" data-back>Отлично</button>
+      </section>
+      <section data-page="help" hidden>
+        <div class="sample" aria-hidden="true"><img src="assets/apple.webp" alt=""> + <img src="assets/apple.webp" alt=""> = <img src="assets/melon.webp" alt=""></div>
+        <p><b>Собери арбуз!</b> Соедини два одинаковых фрукта, чтобы получить плод покрупнее.</p>
+        <div class="order"></div>
+        <p>Веди пальцем и отпусти для броска. На ПК жми мышью или используй стрелки и пробел.</p>
+        <p>Пары подряд дают бонус. За 500 очков получишь звезду. Пара арбузов взрывается!</p>
+        <p>Не дай фруктам остаться выше розовой линии до конца отсчёта.</p>
+        <button class="pill primary" data-back>Понятно</button>
+      </section>
+      <section data-page="break" hidden>
+        <button class="pill primary" data-back><svg><use href="#play"/></svg>Продолжить</button>
+        <button class="pill" data-open="confirm"><svg><use href="#again"/></svg>Заново</button>
+        <button class="pill home"><svg><use href="#home"/></svg>В меню</button>
+        <div class="toolbox">
+          <button class="orb" data-open="settings" aria-label="Настройки"><svg><use href="#gear"/></svg></button>
+          <button class="orb" data-open="help" aria-label="Как играть"><svg><use href="#question"/></svg></button>
+        </div>
+      </section>
+      <section data-page="confirm" hidden>
+        <p>Текущая партия завершится. Рекорд сохранится.</p>
+        <button class="pill primary restart">Начать заново</button>
+        <button class="pill" data-back>Отмена</button>
+      </section>
+      <section data-page="over" hidden>
+        <img class="medal" id="prize" src="assets/star.webp" alt="">
+        <p id="summary"></p>
+        <dl><dt>Счёт</dt><dd id="finalScore">0</dd><dt>Слияния</dt><dd id="pairs">0</dd><dt>Звёзды</dt><dd id="earned">0</dd></dl>
+        <button class="pill primary restart"><svg><use href="#again"/></svg>Ещё раз</button>
+        <button class="pill home"><svg><use href="#home"/></svg>В меню</button>
+      </section>
+    </div>
+  </dialog>
+  <p id="notice" role="status" hidden></p>
+  <div class="visually-hidden" id="spoken" aria-live="polite"></div>
+  <noscript>Для игры включите JavaScript в браузере.</noscript>
+</body>
+</html>
