@@ -11,7 +11,7 @@ function createCatalog({ translate:t, icon, arrow, attachTilt }) {
   const hint = byId("context");
   // The two lists have the same opening sequence. Cover 73 belongs to project 31.
   const featured = new Set([
-    18,31,74,68, "ocean-merge",71,70,69, 72,"rhythm-pulse",13,"garden-life",
+    18,31,74,75,68, "ocean-merge",71,70,69, 72,"rhythm-pulse",13,"garden-life",
     20,38,40,48, 19,1,6,"space-factory", 2,7
   ]);
   const priority = new Set([

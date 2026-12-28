@@ -794,6 +794,17 @@ const PROJECTS = [
     tags:["Mobile","UI/UX","Fintech","Concept"]
   },
   {
+    id:75, cat:"game",
+    img:[cover(75)],
+    title:{ ru:"RAID 501 · Dakar Kamaz", en:"RAID 501 · Dakar Kamaz" },
+    desc:{
+      ru:"Браузерный ралли-симулятор с физикой грузовика, процедурным пустынным ландшафтом, соперниками и заездами по дюнам.",
+      en:"A browser rally simulator with truck physics, procedural desert terrain, rivals and dune driving."
+    },
+    repo:"https://github.com/sergeychaliy2/DakarKamaz",
+    tags:["Three.js","TypeScript","WebGL","Physics","Racing"]
+  },
+  {
     id:68, cat:"game",
     img:[cover(68)+"?v=e4692be"],
     title:{ ru:"Echo Tides", en:"Echo Tides" },
