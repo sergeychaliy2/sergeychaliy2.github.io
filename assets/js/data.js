@@ -795,8 +795,8 @@ const PROJECTS = [
   },
   {
     id:75, cat:"game",
-    img:[cover(75)],
-    title:{ ru:"RAID 501 · Dakar Kamaz", en:"RAID 501 · Dakar Kamaz" },
+    img:["assets/img/preview/raid-501.webp?v=2"],
+    title:{ ru:"RAID 501 · Dakar", en:"RAID 501 · Dakar" },
     desc:{
       ru:"Браузерный ралли-симулятор с физикой грузовика, процедурным пустынным ландшафтом, соперниками и заездами по дюнам.",
       en:"A browser rally simulator with truck physics, procedural desert terrain, rivals and dune driving."
