@@ -795,7 +795,7 @@ const PROJECTS = [
   },
   {
     id:75, cat:"game", thumbnail:"assets/img/preview/raid-501-keyart-small.webp",
-    img:["assets/img/preview/raid-501-keyart.webp", "assets/media/raid-501/water-crossing.webp", "assets/media/raid-501/jump.webp", "assets/media/raid-501/canyon-front.webp", "assets/media/raid-501/landmark-arch.webp", "assets/media/raid-501/landmark-ship.webp", "assets/media/raid-501/landmark-plane.webp", "assets/media/raid-501/landmark-mill.webp", "assets/media/raid-501/night-rally.webp", "assets/media/raid-501/cockpit-ui.webp"],
+    img:["assets/img/preview/raid-501-keyart.webp", "assets/media/raid-501/water-crossing.webp", "assets/media/raid-501/night-canyon.webp", "assets/media/raid-501/pass-ship.webp", "assets/media/raid-501/pass-plane.webp", "assets/media/raid-501/pass-radar.webp", "assets/media/raid-501/pass-fort.webp", "assets/media/raid-501/pass-rail.webp", "assets/media/raid-501/jump.webp", "assets/media/raid-501/canyon-front.webp", "assets/media/raid-501/cockpit-ui.webp"],
     video:"assets/media/raid-501/gameplay.mp4", videoPoster:"assets/img/preview/raid-501-keyart.webp",
     title:{ ru:"RAID 501 · Dakar", en:"RAID 501 · Dakar" },
     desc:{
