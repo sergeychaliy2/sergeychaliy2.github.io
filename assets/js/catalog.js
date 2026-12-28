@@ -276,7 +276,7 @@ function createCatalog({ translate:t, icon, arrow, attachTilt }) {
       } else if(p.video){
         const el=document.createElement("video");
         el.controls=true;el.playsInline=true;el.preload="metadata";
-        el.poster=PREVIEW+"gameplay.webp"; el.src=p.video;el.ariaLabel=title;
+        el.poster=p.videoPoster || PREVIEW+"gameplay.webp"; el.src=p.video;el.ariaLabel=title;
         media.append(el);
         if(autoplay) el.play().catch(()=>{el.controls=true;});
       } else {

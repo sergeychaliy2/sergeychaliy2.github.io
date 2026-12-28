@@ -795,7 +795,8 @@ const PROJECTS = [
   },
   {
     id:75, cat:"game", thumbnail:"assets/img/preview/raid-501-keyart-small.webp",
-    img:["assets/img/preview/raid-501-keyart.webp"],
+    img:["assets/img/preview/raid-501-keyart.webp", "assets/media/raid-501/race.webp", "assets/media/raid-501/cockpit.webp", "assets/media/raid-501/dune.webp", "assets/media/raid-501/fort.webp", "assets/media/raid-501/oasis.webp"],
+    video:"assets/media/raid-501/gameplay.mp4", videoPoster:"assets/img/preview/raid-501-keyart.webp",
     title:{ ru:"RAID 501 · Dakar", en:"RAID 501 · Dakar" },
     desc:{
       ru:"Браузерный ралли-симулятор с физикой грузовика, процедурным пустынным ландшафтом, соперниками и заездами по дюнам.",
