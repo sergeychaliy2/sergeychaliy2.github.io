@@ -802,7 +802,6 @@ const PROJECTS = [
       ru:"Браузерный ралли-симулятор с физикой грузовика, процедурным пустынным ландшафтом, соперниками и заездами по дюнам.",
       en:"A browser rally simulator with truck physics, procedural desert terrain, rivals and dune driving."
     },
-    repo:"https://github.com/sergeychaliy2/DakarKamaz",
     tags:["Three.js","TypeScript","WebGL","Physics","Racing"]
   },
   {
