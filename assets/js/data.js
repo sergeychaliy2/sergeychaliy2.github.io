@@ -794,8 +794,8 @@ const PROJECTS = [
     tags:["Mobile","UI/UX","Fintech","Concept"]
   },
   {
-    id:75, cat:"game", thumbnail:"assets/img/preview/75.webp",
-    img:["assets/img/preview/raid-501.webp?v=2"],
+    id:75, cat:"game", thumbnail:"assets/img/preview/raid-501-keyart-small.webp",
+    img:["assets/img/preview/raid-501-keyart.webp"],
     title:{ ru:"RAID 501 · Dakar", en:"RAID 501 · Dakar" },
     desc:{
       ru:"Браузерный ралли-симулятор с физикой грузовика, процедурным пустынным ландшафтом, соперниками и заездами по дюнам.",
